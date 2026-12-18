@@ -1,0 +1,37 @@
+package com.easymailsender
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+
+class MainActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.setPadding(32, 48, 32, 32)
+
+        val title = TextView(this)
+        title.text = "EasyMailSender"
+        title.textSize = 28f
+        layout.addView(title)
+
+        val info = TextView(this)
+        info.text = "Welcome! Gmail sending setup will be added next."
+        info.textSize = 18f
+        layout.addView(info)
+
+        val button = Button(this)
+        button.text = "Get Started"
+        button.setOnClickListener {
+            Toast.makeText(this, "App is starting", Toast.LENGTH_SHORT).show()
+        }
+        layout.addView(button)
+
+        setContentView(layout)
+    }
+}
